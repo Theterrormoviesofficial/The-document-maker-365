@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Office Dashboard - Virat Office</title>
+    <style>
+        /* Fade-In Animation for the whole page */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px) scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        body {
+            margin: 0;
+            background-color: #e6ecf5;
+            font-family: 'Segoe UI', sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        /* Blue Top Header */
+        .header {
+            width: 100%;
+            background: #2b579a;
+            color: white;
+            padding: 25px 0;
+            text-align: center;
+            font-weight: bold;
+            font-size: 22px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            letter-spacing: 2px;
+        }
+
+        /* Premium Dashboard Card */
+        .dashboard-container {
+            width: 90%;
+            max-width: 550px;
+            background: white;
+            margin-top: 40px;
+            padding: 35px 20px;
+            border-radius: 25px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+            animation: fadeInUp 0.8s ease-out forwards; /* Smooth Long Animation */
+        }
+
+        h1 {
+            color: #2b579a;
+            text-align: center;
+            font-size: 26px;
+            margin-bottom: 20px;
+        }
+
+        /* Smooth Buttons with Scale Effect */
+        .tool-btn {
+            background: white;
+            color: #333;
+            text-decoration: none;
+            padding: 18px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            font-weight: 600;
+            font-size: 17px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            border: 2px solid transparent;
+            border-left: 6px solid #2b579a;
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275); /* Extra Smooth Bounce */
+            opacity: 0;
+            animation: fadeInUp 0.6s ease-out forwards;
+        }
+
+        /* Staggered Animation Delays */
+        .tool-btn:nth-child(2) { animation-delay: 0.2s; }
+        .tool-btn:nth-child(3) { animation-delay: 0.3s; }
+        .tool-btn:nth-child(4) { animation-delay: 0.4s; }
+        .tool-btn:nth-child(5) { animation-delay: 0.5s; }
+        .tool-btn:nth-child(6) { animation-delay: 0.6s; }
+
+        .tool-btn:active {
+            transform: scale(1.08); /* Bada animation on click */
+            background-color: #f0f4f8;
+            box-shadow: 0 10px 20px rgba(43, 87, 154, 0.2);
+        }
+
+        .icon { font-size: 22px; margin-right: 15px; }
+
+    </style>
+</head>
+<body>
+
+    <div class="header">THE DOCUMENTS MAKER WEB</div>
+
+    <div class="dashboard-container">
+        <p style="text-align:center; color:#e74c3c; font-weight:bold; margin:0;">THE OWNER VIRAT NAIN</p>
+        <h1>Office Dashboard</h1>
+
+        <a href="presentation.html" class="tool-btn">
+            <span class="icon">📊</span> Presentation Maker
+        </a>
+        <a href="document.html" class="tool-btn">
+            <span class="icon">📝</span> Document Maker
+        </a>
+        <a href="bill.html" class="tool-btn">
+            <span class="icon">🧾</span> Bill Maker
+        </a>
+        <a href="universal.html" class="tool-btn">
+            <span class="icon">🛠️</span> Universal Document
+        </a>
+        <a href="saver.html" class="tool-btn">
+            <span class="icon">💾</span> Document Saver
+        </a>
+    </div>
+
+</body>
+</html>
+

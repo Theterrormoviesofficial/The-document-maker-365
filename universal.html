@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Universal Document - Virat Office</title>
+    <style>
+        body {
+            margin: 0;
+            background-color: #e6ecf5; /* MS Word Theme */
+            font-family: 'Segoe UI', sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* Blue Top Header */
+        .header {
+            width: 100%;
+            background: #2b579a;
+            color: white;
+            padding: 20px 0;
+            text-align: center;
+            font-weight: bold;
+            font-size: 18px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            letter-spacing: 1px;
+        }
+
+        /* Classy Master Toolbox (Like Saver UI) */
+        .toolbox-container {
+            width: 90%;
+            max-width: 600px;
+            background: white;
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 50px; /* Rounded like search bar */
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            border: 2px solid #2b579a;
+        }
+
+        .tool-btn {
+            background: #e1f5fe;
+            color: #2b579a;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .tool-btn:active { transform: scale(0.9); }
+
+        /* Main Workspace Card */
+        .workspace-card {
+            width: 90%;
+            max-width: 600px;
+            background: white;
+            margin-top: 20px;
+            min-height: 400px;
+            padding: 30px;
+            border-radius: 15px; /* Rounded corners like Saver cards */
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            border-left: 8px solid #2b579a; /* Classy side border */
+            outline: none;
+            font-size: 16px;
+            line-height: 1.6;
+        }
+
+        /* Back Button - Classy Blue */
+        .back-btn {
+            margin: 30px 0 50px 0;
+            padding: 12px 40px;
+            background: #2b579a;
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(43, 87, 154, 0.3);
+            transition: 0.3s;
+        }
+
+        .back-btn:hover { background: #1e3e6d; }
+    </style>
+</head>
+<body>
+
+    <div class="header">THE UNIVERSAL TOOL - OWNER VIRAT NAIN</div>
+
+    <div class="toolbox-container">
+        <button class="tool-btn" onclick="document.execCommand('bold')">BOLD</button>
+        <button class="tool-btn" onclick="document.execCommand('italic')">ITALIC</button>
+        <button class="tool-btn" onclick="changeBg('#fff')">RESET</button>
+        <button class="tool-btn" onclick="changeBg('#e1f5fe')" style="background:#0288d1; color:white;">BLUE</button>
+    </div>
+
+    <div id="editor" class="workspace-card" contenteditable="true">
+        <h2 style="color:#2b579a;">Universal Document</h2>
+        <p>Start your professional work here, Virat...</p>
+    </div>
+
+    <a href="index.html" class="back-btn">⬅ Back to Dashboard</a>
+
+    <script>
+        function changeBg(color) {
+            document.getElementById('editor').style.backgroundColor = color;
+        }
+    </script>
+</body>
+</html>

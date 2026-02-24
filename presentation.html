@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Presentation Maker - Virat Office</title>
+    <style>
+        body {
+            margin: 0;
+            background-color: #e6ecf5;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        /* Ribbon Toolbar */
+        .ribbon {
+            background: #2b579a;
+            color: white;
+            padding: 10px;
+            display: flex;
+            gap: 10px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+            overflow-x: auto;
+        }
+
+        .ribbon-btn {
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.3);
+            color: white;
+            padding: 8px 12px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 12px;
+            white-space: nowrap;
+        }
+
+        /* Slide Area */
+        .presentation-area {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .slide {
+            width: 95%;
+            max-width: 600px;
+            aspect-ratio: 16 / 9;
+            background: white;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        #slideTitle { font-size: 24px; color: #333; outline: none; margin-bottom: 10px; }
+        #slideContent { font-size: 16px; color: #666; outline: none; }
+
+        /* Real Controls */
+        .controls {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            width: 90%;
+            max-width: 600px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            box-sizing: border-box;
+        }
+
+        /* Classy Back Button */
+        .back-btn {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 12px 25px;
+            background-color: #2b579a;
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 14px;
+            box-shadow: 0 4px 15px rgba(43, 87, 154, 0.3);
+            transition: 0.3s;
+        }
+
+        .back-btn:hover {
+            transform: scale(1.05);
+            background-color: #1e3e6d;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="ribbon">
+        <button class="ribbon-btn" onclick="changeColor('#fff')">⚪ White</button>
+        <button class="ribbon-btn" onclick="changeColor('#ffeaa7')">🟡 Yellow</button>
+        <button class="ribbon-btn" onclick="changeColor('#fab1a0')">🔴 Coral</button>
+        <button class="ribbon-btn" onclick="changeColor('#55efc4')">🟢 Mint</button>
+    </div>
+
+    <div class="presentation-area">
+        <div class="slide" id="currentSlide">
+            <h2 id="slideTitle" contenteditable="true">Presentation Title</h2>
+            <p id="slideContent" contenteditable="true">Your points go here...</p>
+        </div>
+
+        <div class="controls">
+            <label>Update Title:</label>
+            <input type="text" id="titleInput" placeholder="Enter title..." oninput="updateSlide()">
+            <label>Update Content:</label>
+            <input type="text" id="contentInput" placeholder="Enter content..." oninput="updateSlide()">
+        </div>
+
+        <a href="index.html" class="back-btn">⬅ Back to Dashboard</a>
+    </div>
+
+    <script>
+        function updateSlide() {
+            const title = document.getElementById('titleInput').value;
+            const content = document.getElementById('contentInput').value;
+            if(title) document.getElementById('slideTitle').innerText = title;
+            if(content) document.getElementById('slideContent').innerText = content;
+        }
+
+        function changeColor(color) {
+            document.getElementById('currentSlide').style.backgroundColor = color;
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document Saver - Virat Office</title>
+    <style>
+        body {
+            margin: 0;
+            background-color: #e6ecf5; /* MS Word Theme */
+            font-family: 'Segoe UI', sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* Top Header */
+        .header {
+            width: 100%;
+            background: #2b579a;
+            color: white;
+            padding: 20px 0;
+            text-align: center;
+            font-weight: bold;
+            font-size: 20px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        /* Real Search Bar Container */
+        .search-area {
+            width: 90%;
+            max-width: 500px;
+            margin: 25px 0;
+        }
+
+        #searchInput {
+            width: 100%;
+            padding: 15px 20px;
+            border-radius: 50px;
+            border: 2px solid #2b579a;
+            outline: none;
+            font-size: 16px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            box-sizing: border-box;
+        }
+
+        /* Document Cards List */
+        .doc-list {
+            width: 90%;
+            max-width: 600px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .doc-card {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            border-left: 6px solid #2b579a;
+            transition: 0.3s ease;
+        }
+
+        .doc-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+
+        .doc-info h3 { margin: 0; color: #333; font-size: 18px; }
+        .doc-info p { margin: 5px 0 0; color: #888; font-size: 12px; }
+
+        .tag {
+            background: #e1f5fe;
+            color: #0288d1;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        .back-btn {
+            margin: 40px 0;
+            padding: 12px 35px;
+            background: #2b579a;
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            box-shadow: 0 4px 15px rgba(43, 87, 154, 0.3);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">SAVED DOCUMENTS - VIRAT NAIN</div>
+
+    <div class="search-area">
+        <input type="text" id="searchInput" placeholder="🔍 Search documents..." onkeyup="searchDocs()">
+    </div>
+
+    <div class="doc-list" id="docContainer">
+        <div class="doc-card">
+            <div class="doc-info">
+                <h3>Science Presentation</h3>
+                <p>Modified: Today</p>
+            </div>
+            <span class="tag">Slides</span>
+        </div>
+
+        <div class="doc-card">
+            <div class="doc-info">
+                <h3>Electricity Bill Feb</h3>
+                <p>Modified: 2 days ago</p>
+            </div>
+            <span class="tag">Bill</span>
+        </div>
+
+        <div class="doc-card">
+            <div class="doc-info">
+                <h3>Personal Diary Note</h3>
+                <p>Modified: Yesterday</p>
+            </div>
+            <span class="tag">Document</span>
+        </div>
+    </div>
+
+    <a href="index.html" class="back-btn">⬅ Back to Dashboard</a>
+
+    <script>
+        function searchDocs() {
+            let input = document.getElementById('searchInput').value.toLowerCase();
+            let cards = document.getElementsByClassName('doc-card');
+
+            for (let i = 0; i < cards.length; i++) {
+                let title = cards[i].getElementsByTagName('h3')[0].innerText.toLowerCase();
+                if (title.includes(input)) {
+                    cards[i].style.display = "flex";
+                } else {
+                    cards[i].style.display = "none";
+                }
+            }
+        }
+    </script>
+</body>
+</html>
